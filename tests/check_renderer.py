@@ -250,8 +250,8 @@ def check(browser, shots):
         page.evaluate("document.querySelectorAll('.destinations').forEach(e=>e.remove())")
         settle()
         assert bounds() == original and painted_icons() == nav_icons
-    # Standalone destinations have an 8px title bar, no active Work route
-    # and no chat editor. Keep the same installed skin and navigation.
+    # A standalone route can have an active-page wrapper, a sibling cached
+    # Work route and no chat editor. Keep the installed skin and navigation.
     def rail_art():
         return page.locator('nav .icon-leading-slot').evaluate('e=>getComputedStyle(e).backgroundImage')
 
@@ -260,6 +260,7 @@ def check(browser, shots):
         page.evaluate("workspacePage", name)
         settle()
         assert execute(f"globalThis.__codexAnimeSkinV1.pulse('{SESSION}')") == "workspace", name
+        assert not count('[data-app-shell-shared-local-frame] [data-cas-part]')
         assert count(f'[data-cas-part={part}]') == 1 and name in painted_icons()
         assert not count('[data-cas-art],[data-cas-part=composer],[data-cas-ornament=bookmark]')
         assert rail_art() == rail_url and not page.locator('[data-cas-picker]').is_visible()
@@ -268,6 +269,30 @@ def check(browser, shots):
             assert 'magnifier' in painted_icons()
             assert page.locator('[role=tab]').first.evaluate('e=>getComputedStyle(e).backgroundColor') == 'rgb(73, 53, 75)'
             page.locator('[data-library-item],[data-plugin-impression-id]').first.hover()
+        if name == 'library':
+            route = page.locator('[data-app-shell-workspace-row] > [data-app-shell-active-page=true]').element_handle()
+            assert route.bounding_box() is None
+            # During navigation the outgoing route can still have an active
+            # marker while only the incoming main element has a layout box.
+            cache = page.locator('[data-app-shell-shared-local-frame]').element_handle()
+            cache.evaluate("n=>n.removeAttribute('data-app-shell-active-page')")
+            settle()
+            assert count('[data-cas-part=library]') == 1 and rail_art() == rail_url, 'hidden Work route'
+            cache.evaluate("n=>n.hidden=false")
+            settle()
+            assert not count('[data-cas-part]'), 'two visible main surfaces'
+            cache.evaluate("n=>{n.hidden=true;n.setAttribute('data-app-shell-active-page','false')}")
+            settle()
+            assert count('[data-cas-part=library]') == 1 and rail_art() == rail_url
+            route.evaluate("n=>n.removeAttribute('data-app-shell-active-page')")
+            settle()
+            assert count('[data-cas-part=library]') == 1 and rail_art() == rail_url
+            route.evaluate("n=>n.setAttribute('data-app-shell-active-page','false')")
+            settle()
+            assert not count('[data-cas-part]')
+            route.evaluate("n=>n.setAttribute('data-app-shell-active-page','true')")
+            settle()
+            assert count('[data-cas-part=library]') == 1 and rail_art() == rail_url
         if name == 'review':
             assert 'request' in painted_icons() and count('[data-cas-part=reviewRail]') == 1
         if name == 'canva':

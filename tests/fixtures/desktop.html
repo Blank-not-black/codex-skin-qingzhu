@@ -238,7 +238,8 @@
       document.querySelector('[data-sidebar-primary-navigation]').after(nav);
       document.body.append(menu);
     }
-    // Standalone product pages have no active Work frame and share only the rail.
+    // Desktop can keep a hidden Work frame next to the active product page.
+    // The route and page-surface wrappers use display:contents (no own rect).
     function workspacePage(name) {
       const page=document.querySelector('#page'), sidebar=page.querySelector('#app-shell-sidebar');
       if (!window.chatSurface) {
@@ -289,8 +290,15 @@
           '<div class="tools"><h1>'+title+'</h1>'+search+'<button class="bg-primary-solid">＋ '+(plugins?'添加':'创建')+'</button></div>'+
           '<div class="tabs">'+tabs+'</div></div></div><div class="directory '+name+'">'+entries+'</div></div></div>';
       }
-      row.insertAdjacentHTML('beforeend','<main data-app-shell-main-surface><header data-app-shell-titlebar></header>'+
-        '<div data-app-shell-main-pane><div data-app-shell-focus-area="main">'+content+'</div></div></main>');
+      row.insertAdjacentHTML('beforeend',
+        '<div data-app-shell-active-page="true" style="display:contents"><div data-app-shell-page-surface style="display:contents">'+
+        '<main data-app-shell-main-surface><header data-app-shell-titlebar></header>'+
+        '<div data-app-shell-main-pane><div data-app-shell-focus-area="main">'+content+'</div></div></main></div></div>'+
+        '<div data-app-shell-shared-local-frame="true" data-app-shell-active-page="false" style="position:absolute;inset:0" hidden>'+
+        '<main data-app-shell-main-surface><header data-app-shell-titlebar></header><div data-app-shell-main-pane>'+
+        '<div data-app-shell-focus-area="main"><div data-app-shell-active-page="true">'+
+        '<article data-thread-user-message-navigation-content="true" data-mcp-app-portal-target="true"></article>'+
+        '</div></div></div></main></div>');
       page.replaceChildren(row);
     }
     function thread() {

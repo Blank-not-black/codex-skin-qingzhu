@@ -44,16 +44,16 @@ export function inspectCodex(doc, s) {
     return { sidebar, menuBar, newChat, blocked, popups, parts };
   }
 
-  // These destinations have a standalone main pane, without a Work route,
-  // transcript or footer. Require both a unique shell and a known destination.
-  function workspace() {
-    const main = single(all(doc, s.workspaceMain).filter(inMain));
-    const page = main?.closest(s.workspaceFrame);
-    if (!page || main.closest(s.activePage) || main.closest(s.sharedFrame)) return null;
+  // Standalone destinations may be wrapped in an active-page element with
+  // display:contents. Check the visible pane, not the wrapper's own rect.
+  function workspace(main) {
+    const page = main.closest(s.workspaceFrame);
+    if (!page) return null;
     const header = single(all(page, s.header).filter(inMain));
     const focus = single(all(main, s.workspaceFocus).filter(inMain));
-    if (!header || !focus || focus.querySelector(s.workReader) || focus.querySelector(s.dotHost)) return null;
-    const current = all(page, s.workspaceDestination).filter(el => !el.closest(s.excluded));
+    if (!header || !focus || [s.workReader, s.chatReader, s.dotHost, s.homeComposer]
+      .some(selector => all(focus, selector).some(inMain))) return null;
+    const current = all(page, s.workspaceDestination).filter(inMain);
     if (current.length > 1) return null;
     const selected = current[0];
     const catalog = single(all(focus, s.inlineCatalog).filter(inMain));
@@ -85,13 +85,16 @@ export function inspectCodex(doc, s) {
     return { ...shell(), page, main, focus, header, kind, heading, mode: 'workspace', layers: new Set() };
   }
 
-  // Shared Work frames contain inactive routes and independent right-panel chats.
-  const pages = all(doc, s.activePage);
-  if (!pages.length) return workspace();
-  const page = single(pages);
-  if (!page) return null;
-  const main = single(all(page, s.surface).filter(visible));
+  // Both routes can still be marked active during a switch. Resolve the
+  // unique visible main first, leaving the hidden cache completely alone.
+  const main = single(all(doc, s.surface).filter(el => inMain(el) && el.getBoundingClientRect().height > 0));
   if (!main) return null;
+  if (main.matches(s.workspaceMain) && !main.closest(s.sharedFrame)) {
+    const destination = workspace(main);
+    if (destination) return destination;
+  }
+  const page = single(all(doc, s.activePage).filter(el => el.contains(main)));
+  if (!page) return null;
   const active = selector => all(main, selector).filter(inMain);
   const readers = active(s.workReader);
   if (active(s.chatReader).length || readers.length > 1) return null;

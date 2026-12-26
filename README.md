@@ -2,7 +2,9 @@
 
 为 Windows 版 Codex 桌面应用制作的非官方主题框架。首个主题 **青猪 · 放学以后** 只有一间黄昏的图书馆。首页展示窗边的樱岛麻衣，进入任务后，只在正文右侧的空白处露出插画。
 
-**v0.1.19 · 实验版**　[首页预览](preview/index.html) · [长对话预览](preview/thread.html) · [原生深色主题码](themes/aobuta/codex-theme.txt) · [运行与恢复](docs/windows.md)
+**v0.1.21 · 实验版**　[首页预览](preview/index.html) · [长对话预览](preview/thread.html) · [原生深色主题码](themes/aobuta/codex-theme.txt) · [运行与恢复](docs/windows.md)
+
+0.1.21 修复了从对话切换到资料空间、插件、代码审查或 Canva 时，页面和左侧导航一起退回原生配色的问题。切换期间新旧页面同时标记为活动时，以唯一可见的主区域为准。
 
 0.1.19 给资料空间、插件、代码审查和 Canva 的 Codex 外框增加独立页面适配。切换到这些页面时保留侧栏、菜单与图标，单独为目录搜索、分类标签、文件列表和审查侧栏配色。内嵌应用的文档保持原样。
 
