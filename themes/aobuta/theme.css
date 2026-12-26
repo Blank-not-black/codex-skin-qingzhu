@@ -1,0 +1,16 @@
+/* Only palette variables are accepted here. Native control layout belongs to Codex. */
+[data-cas-part="surface"] {
+  --color-text-primary: var(--cas-ink);
+  --color-text-secondary: var(--cas-muted);
+  --color-background-surface: var(--cas-surface);
+}
+
+[data-cas-part="sidebar"] {
+  --color-text-primary: var(--cas-ink);
+  --color-text-secondary: var(--cas-muted);
+}
+
+[data-cas-part="composer"] {
+  --color-background-surface: var(--cas-panel);
+  --color-text-primary: var(--cas-ink);
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 48" fill="#fff0dc" stroke="#322a39" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+ <title>那须野探出脑袋</title>
+ <path d="M19 31Q23 42 12 44Q3 45 4 39" fill="none" stroke-width="5.5"/>
+ <path d="M19 31Q23 42 12 44Q3 45 4 39" fill="none" stroke="#d99861" stroke-width="3.6"/>
+ <path d="M10 44Q5 44 4 39" fill="none" stroke="#fff0dc" stroke-width="3.6"/>
+ <path d="M20 20v18Q8 39 11 26Z" fill="#6b5861"/>
+ <path d="M4 15Q1 3 4 3Q7 3 12 9L18 4Q20 3 20 5v21Q12 31 5 26T4 15Z"/>
+ <path d="M3.5 14Q1 3 4 3.5L12 9Q10 16 3.5 17Z" fill="#de995d" stroke="none"/>
+ <path d="m13 9 6-5Q20 5 19.5 16Q14 16 13 9Z" fill="#594c5b" stroke="none"/>
+ <path d="m5 12-1-6 5 4m6 0 3-3v5" stroke="none" fill="#ea9e94"/>
+ <g fill="#352c3e" stroke="none">
+  <ellipse cx="9" cy="19" rx="1.6" ry="2.1"/><ellipse cx="17" cy="17" rx="1.5" ry="2.1"/>
+  <path d="m12 20 3-.5-1 1.8Z"/>
+ </g>
+ <path d="M12 23q1 1 2-1 2 1 2-1M2 22h4m-4 3 5-2" fill="none" stroke-width=".95"/>
+ <path d="m7 22 2-.3m9-1.7 1-.3" stroke="#eead9d" stroke-width="1.5"/>
+ <path d="M18 11q-1-5 3-5t4 4q-1 4-7 1ZM16 30q4-4 8-1 3 4-2 6-7 2-6-5Z"/>
+ <path d="M21 10v2m2-2v1.5M20 33v2m2-2v1.5" stroke-width=".8"/>
+</svg>

@@ -1,0 +1,30 @@
+# Local archives, test artifacts and unpacked distributions
+/dist/
+/build/
+/*.zip
+*.log
+*.tmp
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+
+# No local credentials, debugging state, or user profiles
+.env
+.env.*
+.local/
+managed-profile/
+DevToolsActivePort
+*.pem
+*.key
+*.pfx
+
+# Editors and file managers
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

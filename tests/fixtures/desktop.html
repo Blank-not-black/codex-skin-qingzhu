@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>Offline renderer fixture • 浏览器测试页</title>
+  <style>
+    :root { --color-surface: #181818; --color-text-tertiary: #aaa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #eee; background: #161616; font: 14px/1.6 "Segoe UI",sans-serif; }
+    button { font: inherit; color: inherit; background: #333; border: 0; border-radius: 6px; padding: 6px 10px; }
+    [hidden] { display: none !important; }
+    #page { display: grid; height: 100vh; grid-template-columns: var(--side, 260px) minmax(0,1fr); }
+    #app-shell-sidebar { padding: 20px; }
+    #app-shell-sidebar button { width: 100%; text-align: left; height: 34px; }
+    #app-shell-sidebar button, #summary button { display:flex; align-items:center; gap:9px; }
+    #app-shell-sidebar button { background:transparent; }
+    #app-shell-sidebar button:hover { background:#ffffff12; }
+    #app-shell-sidebar h2 { display:flex; align-items:center; gap:4px; }
+    #app-shell-sidebar h2 button { width:28px; padding:6px; }
+    #app-shell-sidebar h2 button:first-child { margin-left:auto; }
+    #app-shell-sidebar span, [data-slot="thread-summary-panel-item-leading"] { display:inline-flex; }
+    svg[data-sample] { display:block; width:16px; height:16px; }
+    .destinations .leading { display:inline-flex; width:var(--size); height:var(--size); position:relative; }
+    .destinations .leading svg { width:var(--size); height:var(--size); }
+    .destinations .source { display:contents; }
+    .destinations canvas { position:absolute; inset:0; background:red; width:100%; height:100%; }
+    .destinations[role=menu] { position:fixed; left:242px; top:232px; z-index:90; width:190px;
+      background:#292929; border:1px solid #ffffff24; border-radius:16px; padding:5px; }
+    .destinations [role=menuitem] { display:flex; align-items:center; gap:10px; padding:6px 10px; border-radius:10px; }
+    .destinations [role=separator] { height:1px; margin:4px 0; background:#ffffff20; }
+    .destinations .unread { margin-left:auto; color:#ffacc3; width:7px; height:7px; }
+    main { background: #181818; min-width: 0; position: relative; }
+    header { display: flex; justify-content: space-between; align-items: center; height: 46px; padding: 0 12px; }
+    section { position: absolute; inset: 46px 0 0; display: flex; flex-direction: column; }
+    .mx-auto { width: min(100%,var(--column, 748px)); padding: 0 14px; margin-inline: auto; }
+    .welcome { flex: 1; display: grid; place-content: center; justify-items: center; gap: 18px; }
+    .welcome h1 { margin: 0; font-size: 27px; font-weight: 400; }
+    [data-composer-body] { display: flow-root; padding: 16px; background: #303030; border-radius: 22px; min-height: 100px; }
+    [role=textbox] { min-height: 32px; outline: 0; }
+    [data-composer-trailing-controls] button { float: right; width: 32px; height: 32px; }
+    [data-home-composer-utility-bar] { margin-inline: 12px; padding: 8px 12px; background:#273449; border-radius:14px 14px 0 0; }
+    footer { flex:none; padding-bottom: 16px; }
+    .thread-scroll-container { min-height: 0; height: 100%; display:flex; flex-direction:column; }
+    #history { overflow: auto; flex: 1; }
+    article.mx-auto { line-height: 1.7; padding-bottom: 32px; }
+    /* Native top fade uses currentColor, the footer paints its own two pseudo-elements. */
+    [data-app-shell-fade] {
+      pointer-events: none; position: absolute; inset: 0 0 auto; height: 34px; z-index: 2;
+      color: var(--color-surface); background-image: linear-gradient(currentColor, transparent);
+    }
+    .dock { position: relative; flex: none; }
+    .dock:has([data-thread-composer-backdrop])::before,
+    .dock:has([data-thread-composer-backdrop])::after {
+      content: ""; position: absolute; inset-inline: 0; bottom: 0; pointer-events: none;
+    }
+    .dock::before { top: 50%; background: linear-gradient(transparent, var(--color-surface)); }
+    .dock::after { height: 16px; background: var(--color-surface); }
+    .dock footer { position: relative; z-index: 1; }
+    #editor:empty::before { content: "和 Codex 一起工作"; color: var(--color-text-tertiary);
+      opacity: var(--composer-editor-placeholder-opacity, .5); }
+    pre { padding: 10px; background:#101010; }
+    #panel { position: absolute; inset: 46px 0 0 auto; width:300px; background:#282828; }
+    #summary { position:absolute; inset:46px 0 0 auto; width:300px; background:#282828; border-left:1px solid #ffffff16; }
+    #summary [data-summary-panel-variant] { padding-block:10px; max-height:100%; overflow:auto; }
+    #summary button { background:transparent; width:calc(100% - 32px); text-align:left; margin:0 16px; padding:3px 6px; }
+    #summary section { position:static; display:block; padding-bottom:8px; }
+    #summary header { position:sticky; top:8px; font-size:13px; padding:0 20px; height:28px;
+      color:#aaa; background:var(--app-shell-panel-background,var(--color-surface)); }
+    #summary header::before { content:''; position:absolute; inset:-8px 0 auto; height:8px;
+      background:var(--app-shell-panel-background,var(--color-surface)); }
+    .messaging-root, .thread-pane { position:relative; background:#181818; display:flex; flex-direction:column; height:100%; }
+    .thread-pane { --messaging-header-inset:112px; }
+    .conversation-viewport { position:relative; min-height:0; flex:1; }
+    .messages-scroll { position:absolute; inset:0; overflow:auto; padding:112px 0 76px; }
+    .message-list, .dot-column { width:min(100% - 32px,736px); margin:0 auto; }
+    .message-row { margin:0 0 12px; }
+    .message-row:last-child { margin-bottom:0; }
+    .message-bubble { width:fit-content; max-width:88%; background:#242424; padding:9px 16px; border-radius:22px; }
+    .self .message-bubble { margin-left:auto; background:var(--messaging-outgoing-background); }
+    .profile-fade, .profile-anchor { position:absolute; inset:46px 0 auto; z-index:20; pointer-events:none; }
+    .profile-fade { height:144px; color:var(--color-surface);
+      background-image:var(--app-shell-content-fade,linear-gradient(currentColor,currentColor 10%,transparent 60%)); }
+    .profile-anchor { z-index:50; display:flex; justify-content:center; padding-top:6px; }
+    .profile { position:relative; pointer-events:auto; text-align:center; }
+    .profile button { position:absolute; inset:0; background:transparent; }
+    .profile .bg-surface { display:block; border-radius:14px; background:#181818; padding:2px 10px; }
+    .profile .face { display:grid; place-items:center; margin:0 auto 4px; width:48px; height:48px;
+      border-radius:45% 55% 52% 48%; font-weight:700; background:#eceefa; color:#172138; }
+    .composer-wrap { position:absolute; inset:auto 0 0; border-bottom:16px solid #181818; z-index:3; }
+    [data-dot-composer] { position:relative; width:100%; }
+    .transcript-backdrop { position:absolute; inset:50% 0 0; pointer-events:none; }
+    .from-surface { position:absolute; inset:-32px 0 0; background-image:linear-gradient(to top,#181818,transparent); }
+    .dot-column { position:relative; }
+    [data-composer-surface-variant] { border-radius:9999px; background:#333; }
+    [data-dot-composer] [data-composer-body] { display:flex; align-items:center; background:transparent;
+      min-height:44px; border-radius:0; padding:8px; }
+    [data-dot-composer] [data-composer-input] { flex:1; margin-left:12px; }
+    [data-dot-composer] #editor { min-height:20px; }
+    [data-dot-composer] .bg-composer-primary { background:#00a4fc; border-radius:50%; height:28px; width:28px; padding:0; }
+    [role=dialog] { position:fixed; inset:20% 15%; background:#212121; z-index: 20; }
+    #workspace { position:absolute; inset:46px 0 0 auto; background:#181818; width:868px; }
+    [data-new-tab-scroll-root] { container-type:size; padding:0 16px; height:100%; overflow:auto; background:#181818; }
+    .start-column { padding:25cqh 0 32px; max-width:576px; display:flex; flex-direction:column; gap:32px; margin:auto; }
+    .start-column > .relative { position:relative; }
+    .address { height:48px; padding:0 18px; display:flex; align-items:center; gap:12px; border-radius:28px; background:#363636; }
+    .address input { font:inherit; background:transparent; border:none; outline:none; width:100%; }
+    .start-column section { position:static; gap:12px; }
+    .start-column h3 { margin:0; font-size:14px; font-weight:500; }
+    .start-column button { text-align:left; padding:0; background:transparent; }
+    .start-column .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+    @container (min-width:448px) { .start-column .grid { grid-template-columns:repeat(4,1fr); } }
+    .bg-secondary-soft { display:flex; flex-direction:column; justify-content:center; gap:10px;
+      min-height:88px; background:#242424; border-radius:16px; padding:0 22px; }
+    .bg-secondary-soft svg { display:block; width:17px; height:17px; }
+    .start-column ul { padding:0; margin:0; list-style:none; }
+    .start-column li button { display:flex; gap:14px; align-items:center; width:100%; padding:8px; border-radius:9px; }
+    .start-column small { display:block; color:#9faec4; }
+    #page[data-app-shell-frame] { display:block; }
+    #page [data-app-shell-workspace-row] { display:flex; height:100%; }
+    [data-app-shell-workspace-row] #app-shell-sidebar { flex:0 0 260px; }
+    [data-app-shell-workspace-row] main { flex:1; }
+    [data-app-shell-workspace-row] header { height:8px; }
+    [data-app-shell-workspace-row] :is([data-app-shell-main-pane],[data-app-shell-focus-area=main],
+      [data-app-shell-inline-page-header],[data-mcp-extension-surface]) { height:100%; min-height:0; }
+    [data-app-shell-workspace-row] [data-app-shell-main-pane] { height:calc(100% - 8px); }
+    [data-app-shell-inline-page-header] { overflow:auto; }
+    .directory { margin:auto; max-width:1400px; padding-inline:32px; }
+    .directory.plugins { max-width:800px; }
+    [data-expand-search] { position:sticky; top:-16px; z-index:1; padding:40px 0 14px; }
+    [data-expand-search]::before { content:""; position:absolute; z-index:-1; inset:0; background:var(--color-surface); }
+    .tools { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .tools h1 { margin:0 auto 0 0; flex:1; font-size:24px; }
+    .directory button { border-radius:24px; background:transparent; padding:7px 16px; }
+    .directory .tabs { display:flex; margin-top:10px; }
+    .directory [aria-selected=true] { background:#333; }
+    [data-app-shell-workspace-row] .flex { display:flex; align-items:center; gap:8px; border-radius:22px;
+      border:1px solid #ffffff24; padding:6px 12px; max-width:225px; }
+    .flex input { min-width:0; background:transparent; border:0; color:inherit; font:inherit; }
+    [data-library-item] { display:flex; align-items:center; gap:18px; height:64px; border-bottom:1px solid var(--color-border); }
+    [data-library-item-icon] { border:1px solid; border-radius:6px; padding:4px; font-size:11px; color:#f8a7b1; }
+    [data-library-item-metadata],.directory small { display:block; color:var(--color-text-secondary); }
+    .directory h2 { margin:40px 0 22px; font-size:16px; }
+    .directory .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px 32px; }
+    .grid [data-plugin-impression-id] { display:flex; gap:12px; align-items:center; border-radius:12px; padding:9px; }
+    .grid [data-plugin-impression-id] > b { padding:6px; border:1px solid var(--color-border); border-radius:10px; font-size:18px; }
+    [data-app-shell-leading-sidebar] { width:270px; padding:18px; background:#181818; }
+    [data-app-shell-leading-sidebar] button { display:block; margin:15px 0; background:transparent; }
+    .review-body,.bg-surface-recovery { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; }
+    .review-body svg { width:34px; height:34px; }
+    [data-mcp-extension-surface] [data-composer-body] { position:absolute; bottom:18px; left:25%; width:50%; min-height:44px; }
+  </style>
+</head>
+<body>
+  <div id="page" data-app-shell-active-page="true">
+    <aside id="app-shell-sidebar">
+      <div data-sidebar-primary-navigation>
+        <h2>Codex<button aria-label="筛选"></button><button aria-label="搜索"></button></h2>
+        <nav><button><span class="icon-leading-slot"></span>新聊天</button></nav>
+        <button data-sidebar-destination><span class="icon-leading-slot"></span>Dot</button>
+      </div>
+      <p>项目</p>
+      <button data-app-action-sidebar-project-row aria-expanded="true"><span data-sidebar-project-kind></span>umi-library</button>
+      <button data-app-action-sidebar-thread-row aria-current="page" style="padding-left:34px">整理图书索引</button>
+      <button data-app-action-sidebar-thread-row style="padding-left:34px">借阅记录</button>
+      <button data-app-action-sidebar-project-row aria-expanded="false"><span data-sidebar-project-kind></span>enoden-map</button>
+    </aside>
+    <main data-app-shell-main-surface="">
+      <header data-app-shell-titlebar><button>浏览器测试页</button><button id="share">分享</button>
+        <button data-thread-summary-panel-toggle aria-label="摘要"></button></header>
+      <section data-app-shell-focus-area="main">
+        <div class="welcome"><span data-testid="home-icon">⌘</span><h1>我们应该在 umi-library 中做些什么？</h1></div>
+        <footer><div class="mx-auto w-[min(100%,var(--thread-content-max-width))]">
+          <div data-codex-composer-root data-composer-placement="home">
+            <div data-home-composer-utility-bar><span data-composer-navigation-target="run-location">此计算机</span>　 umi-library</div>
+            <div data-composer-body><div data-composer-input>
+              <div role="presentation" data-composer-input-layout="multiline">
+                <div id="editor" role="textbox" contenteditable="true" data-codex-composer="true">保留这段草稿</div>
+              </div></div>
+              <div data-composer-trailing-controls><button>↑</button></div>
+            </div>
+          </div>
+        </div></footer>
+      </section>
+      <aside id="panel" data-app-shell-focus-area="right-panel" hidden>
+        <div data-app-shell-fade="true" aria-hidden="true"></div>
+        <div data-composer-body><div data-composer-markdown contenteditable="true">独立面板</div></div>
+      </aside>
+    </main>
+  </div>
+    <div role="dialog" aria-modal="true" hidden><button>关闭</button></div>
+  <script>
+    // Structural fixture only. No application source, private text or live clients.
+    // The starting point identifies each glyph. The remaining test shape
+    // is intentionally a triangle, not a copy of the client's artwork.
+    const sampleIcon = (name,start) => '<svg data-sample="'+name+'" aria-hidden="true" viewBox="0 0 20 20">' +
+      '<path d="M'+start+'L2 18L18 18Z" fill="currentColor"/></svg>';
+    for (const [selector,name,start] of [
+      ['nav .icon-leading-slot','compose','8.16675 2.50127'],
+      ['[data-sidebar-destination] span','dot','5.7375 6.325'],
+      ['h2 button:first-child','filter','10 11.475'],
+      ['h2 button:last-child','search','7.325 1.9125'],
+      ['[aria-expanded=true] span','open','4.8125 2.1375'],
+      ['[aria-expanded=false] span','closed','5.6 2.2'],
+      ['[data-thread-summary-panel-toggle]','summary','3.8875 8.8125']
+    ]) document.querySelector(selector).innerHTML=sampleIcon(name,start);
+    function addDestinations(size) {
+      const nav=document.createElement('div'), menu=document.createElement('div');
+      nav.setAttribute('data-sidebar-primary-navigation','');
+      menu.setAttribute('role','menu');
+      for (const node of [nav,menu]) {
+        node.className='destinations';
+        node.style.setProperty('--size',size+'px');
+      }
+      const canva='mcp:["mcp-global","connector_68df33b1a2d081918778431a9cfca8ba","draw","global"]';
+      function row(name,id,title,inMenu=false,start='1 1') {
+        const el=document.createElement(inMenu?'div':'button');
+        if (inMenu) el.setAttribute('role','menuitem');
+        if (id) el.setAttribute('data-sidebar-destination',id);
+        const classes=inMenu?'group-hover/explore-row:opacity-100':'icon-leading-slot';
+        el.innerHTML='<span class="leading '+classes+'"><span class="source">'+sampleIcon(name,start)+'</span></span>'+title;
+        (inMenu?menu:nav).append(el);
+        return el;
+      }
+      row('library','builtin:space','资料空间');
+      row('review','builtin:pull-requests','代码审查');
+      row('plugins','builtin:skills','插件');
+      row('finance','builtin:finance','财务');
+      // A selected destination in the overflow also gives its ID to the trigger.
+      const more=row('more','builtin:sites','更多',false,size===16?'6.3125 4.6625':'7.875 5.82813');
+      more.setAttribute('aria-haspopup','menu');
+      more.setAttribute('aria-expanded','true');
+      row('sites','builtin:sites','站点',true);
+      row('schedule','builtin:automations','定时任务',true).insertAdjacentHTML('beforeend',
+        '<svg class="unread" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>');
+      row('canva',canva,'Canva',true);
+      menu.insertAdjacentHTML('beforeend','<div role="separator"></div>');
+      row('customize',null,'自定义边栏',true,size===16?'6.3375 8.975':'7.92188 11.07813');
+      document.querySelector('[data-sidebar-primary-navigation]').after(nav);
+      document.body.append(menu);
+    }
+    // Standalone product pages have no active Work frame and share only the rail.
+    function workspacePage(name) {
+      const page=document.querySelector('#page'), sidebar=page.querySelector('#app-shell-sidebar');
+      if (!window.chatSurface) {
+        window.chatSurface=page.querySelector('main');
+        addDestinations(16);
+        document.querySelector('.destinations[role=menu]').remove();
+        const canva=sidebar.querySelector('[aria-haspopup=menu]');
+        canva.removeAttribute('aria-haspopup');
+        canva.dataset.sidebarDestination='mcp:canva';
+        canva.innerHTML='<span class="icon-leading-slot">'+sampleIcon('canva','1 1')+'</span>Canva';
+      }
+      sidebar.querySelectorAll('[data-sidebar-destination]').forEach(n=>n.removeAttribute('aria-current'));
+      if (name==='chat') {
+        page.removeAttribute('data-app-shell-frame');
+        page.setAttribute('data-app-shell-active-page','true');
+        page.replaceChildren(sidebar,chatSurface);
+        sidebar.querySelector('.destinations').remove();
+        delete window.chatSurface;
+        return;
+      }
+      page.removeAttribute('data-app-shell-active-page');
+      page.setAttribute('data-app-shell-frame','true');
+      const active=sidebar.querySelector('[data-sample="'+name+'"]');
+      active?.closest('button').setAttribute('aria-current','page');
+      const search='<div class="flex">'+sampleIcon('magnifier','7.325 1.9125')+'<input placeholder="搜索"></div>';
+      const row=document.createElement('div');
+      row.setAttribute('data-app-shell-workspace-row','');
+      row.append(sidebar);
+      let content='';
+      if (name==='review') {
+        row.insertAdjacentHTML('beforeend','<aside data-app-shell-leading-sidebar><strong>代码审查</strong><p></p>'+search+
+          '<button aria-expanded="true">我创建的　⌄</button><button aria-expanded="false">待我审查　›</button></aside>');
+        content='<div class="review-body">'+sampleIcon('request','8.675 4.1')+'<h2>选择一个拉取请求</h2>从侧边栏选择一个拉取请求，以审查更改</div>';
+      } else if (name==='canva') {
+        content='<div data-mcp-extension-surface><div class="bg-surface-recovery"><h1>Canva</h1></div>'+
+          '<div data-composer-body><div role="textbox" contenteditable="true">随心输入</div></div></div>';
+      } else if (name==='plugins'||name==='library') {
+        const plugins=name==='plugins', title=plugins?'插件':'资料空间';
+        const tabs=(plugins?['插件','技能']:['推荐','全部','资料空间','页面','幻灯片','电子表格','图像'])
+          .map((t,i)=>'<button role="tab" aria-selected="'+(i===0)+'">'+t+'</button>').join('');
+        const entries=plugins?['热门','新品推荐','小型企业'].map(t=>'<h2>'+t+'　›</h2><div class="grid">'+
+          ['阅读清单','笔记本','每日计划','图书目录','画板','信箱'].map((label,i)=>'<div data-plugin-impression-id><b>'+
+            ['📚','📓','📅','📁','🎨','📬'][i]+'</b><div>'+label+'<small>管理图书馆里的学习资料</small></div></div>').join('')+'</div>').join(''):
+          Array.from({length:20},(_,i)=>'<div data-library-item><span data-library-item-icon>PDF</span><div><span data-library-item-title>图书馆借阅记录 '+
+            (i+1)+'</span><small data-library-item-metadata>文档 · 今天</small></div></div>').join('');
+        content='<div style="display:contents" '+(plugins?'class="@container/page-grid"':'data-space-browse')+'>'+
+          '<div data-app-shell-inline-page-header><div data-sticky data-expand-search><div class="directory '+name+'">'+
+          '<div class="tools"><h1>'+title+'</h1>'+search+'<button class="bg-primary-solid">＋ '+(plugins?'添加':'创建')+'</button></div>'+
+          '<div class="tabs">'+tabs+'</div></div></div><div class="directory '+name+'">'+entries+'</div></div></div>';
+      }
+      row.insertAdjacentHTML('beforeend','<main data-app-shell-main-surface><header data-app-shell-titlebar></header>'+
+        '<div data-app-shell-main-pane><div data-app-shell-focus-area="main">'+content+'</div></div></main>');
+      page.replaceChildren(row);
+    }
+    function thread() {
+      const footer = document.querySelector('footer');
+      footer.dataset.threadScrollFooter = 'true';
+      footer.firstElementChild.dataset.pipObstacle = 'thread-footer';
+      document.querySelector('[data-codex-composer-root]').dataset.composerPlacement = 'thread';
+      document.querySelector('[data-home-composer-utility-bar]').remove();
+      const container = document.createElement('div');
+      container.className = 'thread-scroll-container';
+      container.dataset.pipAnchorHost = 'codex-main-thread';
+      container.innerHTML = '<div id="history"><article class="mx-auto max-w-thread" data-thread-user-message-navigation-content="true" data-mcp-app-portal-target="true"><h2>代码审阅</h2><pre>+ new line\n- old line</pre></article></div>';
+      container.querySelector('article').insertAdjacentHTML('beforeend','<p>用调用序号处理请求的返回顺序。</p>'.repeat(50));
+      const fade = document.createElement('div');
+      fade.setAttribute('aria-hidden', 'true');
+      fade.dataset.appShellFade = 'true';
+      const dock = document.createElement('div');
+      dock.className = 'dock';
+      footer.firstElementChild.dataset.threadComposerBackdrop = 'true';
+      dock.append(footer);
+      container.append(dock, fade);
+      document.querySelector('section').replaceChildren(container);
+    }
+    window.clicks = 0;
+    document.querySelector('#share').onclick = () => window.clicks++;
+    function summary(dot = false) {
+      const side = document.createElement('aside');
+      side.id = 'summary';
+      side.dataset.appShellFocusArea = 'right-panel';
+      side.dataset.pipObstacle = 'thread-summary-panel';
+      side.innerHTML = '<div data-summary-panel-variant="summary" data-summary-panel-density="default">' +
+        '<section><header class="sticky">更改</header><button data-slot="thread-summary-panel-item">' +
+        '<span data-slot="thread-summary-panel-item-leading">' + sampleIcon('branch','11.6625 1.975') +
+        '</span>library · after-school</button></section>' +
+        '<section><header class="sticky">文件</header><button data-summary-row="file">阅读计划.md</button></section></div>';
+      if (dot) side.firstElementChild.dataset.dotSidebar = '';
+      side.querySelector('button').onclick = () => window.clicks++;
+      document.querySelector('main').append(side);
+      document.querySelector('section').style.right = '300px';
+    }
+    function newTab() {
+      const side = document.createElement('aside');
+      side.id='workspace';
+      side.dataset.appShellFocusArea='right-panel';
+      const glyphs=['M3 7V5h6l2 2h10v12H3z M3 10h18','M3 18v-7a9 8 0 1 1 5 7l-5 2z M8 11h8m-4-4v8',
+        'M4 3h16v18H4z M8 8h8m-8 5h5','M3 4h18v16H3z M7 9l3 3-3 3m6 0h4'];
+      const cards=['文件','侧边聊天','变更','终端'].map((name,i)=>
+        '<button><div class="bg-secondary-soft"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+
+        glyphs[i]+'"/></svg></span><span data-tooltip-enablement-target>'+name+'</span></div></button>').join('');
+      side.innerHTML='<div data-app-shell-tab-panel-controller style="height:100%"><div data-new-tab-scroll-root="true">' +
+        '<div class="start-column"><div class="relative min-w-0"><div class="address [--viewer-control-height:3rem]">' +
+        '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#bdc9db" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="m12 12 5 5"/></svg>' +
+        '<input data-browser-sidebar-address-input placeholder="搜索文件或输入 URL"></div></div>' +
+        '<section><h3>打开</h3><div class="grid">'+cards+'</div></section>' +
+        '<section><h3 id="suggested">推荐</h3><ul aria-labelledby="suggested"><li><button class="text-start">' +
+        '<span>▧</span><span>图书目录.md<small>文件</small></span></button></li></ul></section></div></div></div>';
+      side.querySelector('.grid button').onclick=()=>window.clicks++;
+      document.querySelector('main').append(side);
+      document.querySelector('section').style.right='868px';
+    }
+    function dot() {
+      const body = document.querySelector('section [data-composer-body]');
+      const editor = document.querySelector('#editor');
+      editor.className = 'ProseMirror';
+      editor.removeAttribute('data-codex-composer');
+      const root = document.createElement('div');
+      root.className = 'messaging-root messaging-embedded';
+      const bubble = (self, text) => '<div class="message-row ' + (self ? 'self"' : '" data-dot-message') +
+        '><div class="message-bubble-surface"><div class="message-bubble">' + text + '</div></div></div>';
+      root.innerHTML = '<div class="thread-pane" style="--messaging-outgoing-background:#00a4fc">' +
+        '<div class="conversation-viewport"><div class="messages-scroll" data-mcp-app-scroll-host="true">' +
+        '<div class="message-list">' + bubble(true, '明天去图书馆要带哪些书？') +
+        bubble(false, '上周借的两本书都放在窗边的书桌上了。<br>一本是《海边的植物》，另一本是那本蓝色封面的摄影集。') +
+        bubble(true, '还想趁日落前去海边走一走，来得及吗？') +
+        bubble(false, '来得及。还完书从西门出去，沿着电车轨道往南走，十几分钟就能到海边。') +
+        '</div></div></div><div class="composer-wrap"><div data-role="composer">' +
+        '<div data-codex-composer-root data-dot-composer><div class="transcript-backdrop">' +
+        '<div class="pointer-events-none from-surface via-surface"></div></div>' +
+        '<div class="dot-column"><div data-composer-surface-variant="default"></div></div></div></div></div>' +
+        '<div data-app-shell-fade aria-hidden="true"></div></div>';
+      body.querySelector('button').className = 'bg-composer-primary';
+      root.querySelector('[data-composer-surface-variant]').append(body);
+      document.querySelector('section').replaceChildren(root);
+      // Separate anchored siblings outside the main focus area. The avatar
+      // gets its own full-width dark gradient in addition to the shell fade.
+      document.querySelector('main').insertAdjacentHTML('beforeend',
+        '<div style="display:contents"><div aria-hidden="true" class="profile-fade pointer-events-none text-surface ' +
+        'bg-[image:var(--app-shell-content-fade,linear-gradient(to_bottom,currentColor,transparent))]"></div>' +
+        '<div class="profile-anchor pointer-events-none origin-top"><div class="profile">' +
+        '<button data-orbit-profile-trigger></button><div><span class="face">•　•</span>' +
+        '<span class="bg-surface">Dot　›</span></div></div></div></div>');
+    }
+  </script>
+</body>
+</html>

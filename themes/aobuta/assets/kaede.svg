@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 77" stroke="#242437" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<title>枫的熊猫兜帽</title>
+<path fill="#363443" stroke="#e8decf" stroke-width="2.2" d="M10 26C-6 6 19-5 26 13L55 11C61-6 86 6 74 23L60 38 15 37Z"/>
+<path fill="#f7ead8" d="M5 42Q7 11 40 9q33-2 38 32c3 21-14 27-36 27S1 62 5 42Z"/>
+<g fill="#393647">
+ <ellipse cx="24" cy="25" rx="5.5" ry="8.2" transform="rotate(35 24 25)"/>
+ <ellipse cx="58" cy="24" rx="5.5" ry="8.2" transform="rotate(-35 58 24)"/>
+ <path d="M38 21q3-2 6 0-3 6-6 0"/>
+ <path d="M41 24v2q-3 3-5 0m5 0q3 3 5 0" fill="none"/>
+</g>
+<path fill="#855446" d="M16 55C11 24 66 23 68 49L67 71l-7-5 1 5q-18-5-36 0v-5l-7 6Z"/>
+<path fill="#ffdec7" d="M22 50q8-1 11-11l3 8 4-10q4 10 14 12l-3-6q3 6 10 7 0 16-19 16T22 50Z"/>
+<path d="M36 35q-6 .5-12 7m19-9 4 6" fill="none" stroke="#ba8570" stroke-width="2.6"/>
+<g fill="#844e41"><ellipse cx="32" cy="53.5" rx="2.5" ry="4"/><ellipse cx="51" cy="53" rx="2.5" ry="4"/></g>
+<g fill="#fff" stroke="none"><circle cx="31.5" cy="52" r="1.2"/><circle cx="50.5" cy="51.5" r="1.2"/></g>
+<path d="m27 58 3 1m24 0 3-1" stroke="#e89389" stroke-width="2.5"/>
+<path d="M39 59q3 3 5 0" fill="none"/>
+<path fill="#f8ebd8" d="M13 70q0-8 9-8t8 8q-2 4-9 4t-8-4Zm41 0q-1-9 8-9t9 9c-1 5-16 6-17 0Z"/>
+</svg>

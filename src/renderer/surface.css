@@ -1,0 +1,421 @@
+/* Never set width, margins, transforms or pointer behavior on a native control. */
+[data-cas-part="surface"] {
+  isolation: isolate;
+  background-color: var(--cas-surface) !important;
+}
+[data-cas-part="sidebar"], [data-cas-part="menuBar"] {
+  --color-surface: var(--cas-sidebar);
+  --color-surface-sidebar: var(--cas-sidebar);
+  background-color: var(--cas-sidebar) !important;
+}
+[data-cas-part="header"] { background-color: var(--cas-surface) !important; }
+/* Standalone desktop destinations. Keep the tokens inside the active pane.
+   The review diff and embedded app documents own their content colors. */
+[data-cas-part="backing"] { background-color: var(--cas-surface) !important; }
+:is([data-cas-part="library"], [data-cas-part="plugins"], [data-cas-part="reviewRail"],
+    [data-cas-part="reviewEmpty"], [data-cas-part="extension"], [data-cas-part="canva"]) {
+  --color-surface: var(--cas-surface);
+  --color-surface-recovery: var(--cas-surface);
+  --color-background-surface: var(--cas-surface);
+  --color-background-secondary-soft: var(--cas-panel);
+  --color-text: var(--cas-ink);
+  --color-text-primary: var(--cas-ink);
+  --color-text-secondary: var(--cas-muted);
+  --color-text-tertiary: #9fadc3;
+  --color-border: #bbd5f326;
+  color: var(--cas-ink);
+  background-color: var(--cas-surface) !important;
+}
+[data-cas-part="sidebar"] [data-sidebar-primary-navigation] [data-sidebar-destination][aria-current]:not([aria-current=false]) {
+  color: var(--cas-ink) !important;
+  background: linear-gradient(100deg, #d8879e2e, #acccfa12) !important;
+  box-shadow: inset 3px 0 var(--cas-accent);
+}
+[data-cas-part="catalog"], [data-cas-part="reviewRail"] {
+  scrollbar-color: #839dc05e transparent;
+}
+[data-cas-part="catalog"] [data-expand-search] {
+  --color-background-primary-solid: #f2b5c3;
+  --color-text-inverted: #202337;
+  --color-text-primary-inverted: #202337;
+}
+[data-cas-part="catalog"] [data-expand-search][data-sticky]::before {
+  background: linear-gradient(115deg, #192842, var(--cas-surface) 48%, #251f34) !important;
+  box-shadow: inset 0 -1px #bad4fa17;
+}
+[data-cas-part="catalogTitle"] {
+  background: var(--cas-reading-desk, none) right 12px bottom / 114px auto no-repeat;
+}
+[data-cas-part="catalog"] [data-expand-search] .bg-primary-solid {
+  background-color: #f2b5c3 !important;
+  color: #202337 !important;
+}
+[data-cas-part="catalog"] [data-expand-search] .bg-primary-solid:enabled:hover {
+  background-color: #ffd2db !important;
+}
+[data-cas-part="catalog"] [data-expand-search] :is([role="tab"],button[aria-selected]) {
+  color: var(--cas-muted);
+}
+[data-cas-part="catalog"] [data-expand-search] :is([role="tab"],button):is([aria-selected=true],[aria-pressed=true],[data-state=active]) {
+  background: #49354b !important;
+  box-shadow: inset 0 0 0 1px #fbaec242;
+  color: #ffdae1 !important;
+}
+:is([data-cas-part="catalog"] [data-expand-search], [data-cas-part="reviewRail"]) :is(div,label).flex:has(> input:not([type="checkbox"])) {
+  background-color: var(--cas-panel) !important;
+  color: var(--cas-muted);
+  border-color: #b4cff240 !important;
+  box-shadow: inset 0 0 0 1px #c3d7ee17;
+}
+:is([data-cas-part="catalog"] [data-expand-search], [data-cas-part="reviewRail"]) :is(div,label).flex:has(> input:focus) {
+  box-shadow: inset 0 0 0 1px var(--cas-accent);
+}
+[data-cas-part="catalog"] [data-library-item] {
+  border-color: #b3d5fc1c;
+}
+[data-cas-part="catalog"] [data-library-item-icon]:not([data-space-image-thumbnail]) {
+  background-color: var(--cas-panel) !important;
+  border-color: #b3d5fc2b !important;
+}
+[data-cas-part="catalog"] [data-library-item-metadata] { color: var(--cas-muted); }
+[data-cas-part="catalog"] [data-library-item]:is(:hover,:focus-within) {
+  background-color: #afcdf610;
+}
+[data-cas-part="catalog"] [data-library-item]:is(:hover,:focus-within) [data-library-item-title] {
+  color: #ffcad7;
+}
+[data-cas-part="plugins"] [data-cas-part="catalog"] :is(h2,h3) {
+  color: #f3ced9;
+}
+[data-cas-part="plugins"] [data-cas-part="catalog"] :is([data-plugin-impression-id],.grid > :is(button,li,[role="button"])):is(:hover,:focus-within) {
+  background-color: #adcffa12;
+  box-shadow: inset 0 0 0 1px #bed5fa1c;
+}
+[data-cas-part="reviewRail"] {
+  --color-surface: var(--cas-sidebar);
+  --color-surface-sidebar: var(--cas-sidebar);
+  background-color: var(--cas-sidebar) !important;
+  box-shadow: inset -1px 0 #b4cff21f;
+}
+[data-cas-part="reviewRail"] [aria-expanded] { color: var(--cas-muted); }
+[data-cas-part="reviewRail"] [aria-expanded=true] { color: #f5bfce; }
+[data-cas-part="reviewRail"] :is(button,a):hover { background-color: #b9d4fb10; }
+[data-cas-part="review"] { background-color: var(--cas-surface); }
+/* Preserve a clear central column for plugin controls and native status text.
+   On narrow panes the opaque stop covers the entire image. */
+:is([data-cas-part="plugins"], [data-cas-part="reviewEmpty"], [data-cas-part="extension"]) {
+  --cas-clear-column: 50% + 380px;
+  background-image:
+    linear-gradient(to right, var(--cas-surface) calc(var(--cas-clear-column)), transparent calc(var(--cas-clear-column) + 160px)),
+    linear-gradient(to bottom, var(--cas-surface) 15%, #101a2b8a 65%, #101a2bad),
+    var(--cas-window-art, none) !important;
+  background-size: 100% 100%, 100% 100%, auto 90% !important;
+  background-position: right bottom !important;
+  background-repeat: no-repeat !important;
+}
+:is([data-cas-part="reviewEmpty"], [data-cas-part="extension"]) {
+  --cas-clear-column: 50% + 200px;
+}
+[data-cas-part="extension"] .bg-surface-recovery {
+  background-color: transparent !important;
+}
+[data-cas-part="extensionComposer"] {
+  --color-background-composer-surface: var(--cas-panel);
+  --color-background-composer-primary: var(--cas-accent);
+  background-color: var(--cas-panel) !important;
+  color: var(--cas-ink);
+  box-shadow: inset 0 0 0 1px #c5dafa38, 0 4px 18px #04091630;
+}
+[data-cas-part="extensionComposer"]:focus-within {
+  box-shadow: inset 0 0 0 1px var(--cas-accent);
+}
+[data-cas-part="moreMenu"] {
+  --color-surface: var(--cas-panel);
+  --color-text-primary: var(--cas-ink);
+  background-color: var(--cas-panel) !important;
+  color: var(--cas-ink);
+  border-color: color-mix(in srgb, var(--cas-muted) 18%, var(--cas-panel)) !important;
+}
+[data-cas-part="moreMenu"] [role="menuitem"]:not([data-disabled]):is(:hover, :focus-visible, [data-highlighted]) {
+  background-color: color-mix(in srgb, var(--cas-accent) 16%, var(--cas-panel)) !important;
+}
+[data-cas-part="sideSection"] { color: var(--cas-muted); }
+[data-cas-part="sideProject"] { color: color-mix(in srgb, var(--cas-ink) 76%, var(--cas-muted)); }
+:is([data-cas-part="sideProject"], [data-cas-part="sideThread"]):hover {
+  background-color: color-mix(in srgb, var(--cas-muted) 8%, transparent) !important;
+}
+[data-cas-part="sideThread"]:is([aria-current]:not([aria-current="false"]), [data-app-action-sidebar-thread-active="true"]) {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--cas-accent) 18%, var(--cas-sidebar)), var(--cas-panel)) !important;
+  box-shadow: inset 3px 0 var(--cas-accent), inset 0 0 0 1px #fccbdb12;
+  color: var(--cas-ink) !important;
+}
+/* The workspace owns tab placement, scrolling and keyboard navigation. */
+[data-cas-part="newTab"] {
+  --color-surface: var(--cas-surface);
+  --color-text-primary: var(--cas-ink);
+  --color-text-secondary: var(--cas-muted);
+  --color-text-tertiary: var(--cas-muted);
+  --color-background-composer-surface: var(--cas-panel);
+  color: var(--cas-ink);
+  background:
+    radial-gradient(ellipse 66% 36% at 50% 25%, color-mix(in srgb, var(--cas-accent) 9%, transparent), transparent),
+    linear-gradient(var(--cas-surface),var(--cas-sidebar)) !important;
+  scrollbar-color: #8198b84a transparent;
+}
+/* The native search wrapper is positioned and follows a 25cqh top inset.
+   Keep the illustration in that space, attached as the column scrolls. */
+[data-cas-part="newTabSearch"]::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: min(22cqh, 92px);
+  background: var(--cas-reading-desk, none) center bottom / contain no-repeat;
+}
+[data-cas-part="newTabField"] {
+  --color-background-viewer-control: var(--cas-panel) !important;
+  background: var(--cas-panel) !important;
+  box-shadow: inset 0 0 0 1px #bcd4f236, 0 6px 20px #080e1933 !important;
+}
+[data-cas-part="newTabField"]:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--cas-accent), 0 0 0 3px #d8879e19 !important;
+}
+[data-cas-part="newTabField"] input { color: var(--cas-ink) !important; caret-color: var(--cas-accent); }
+[data-cas-part="newTabField"] input::placeholder { color: var(--cas-muted) !important; opacity: .86; }
+[data-cas-part="newTabHeading"] { color: var(--cas-muted) !important; }
+[data-cas-part="newTabTile"] {
+  --cas-mark: #b5d3f9;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--cas-mark) 8%, var(--cas-panel)), var(--cas-panel) 78%) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cas-mark) 16%, transparent);
+}
+button:nth-child(4n+2) > [data-cas-part="newTabTile"] { --cas-mark: #efafc3; }
+button:nth-child(4n+3) > [data-cas-part="newTabTile"] { --cas-mark: #f0cf9c; }
+button:nth-child(4n) > [data-cas-part="newTabTile"] { --cas-mark: #98d6ce; }
+[data-cas-part="newTabTile"] > span:first-child { color: var(--cas-mark) !important; }
+[data-cas-part="newTabTile"] > span:last-child, [data-cas-part="newTabResult"] { color: var(--cas-ink) !important; }
+button:is(:hover,:focus-visible) > [data-cas-part="newTabTile"] {
+  background: color-mix(in srgb, var(--cas-mark) 12%, var(--cas-panel)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cas-mark) 52%, transparent), 0 4px 14px #070e1926;
+}
+[data-cas-part="newTabResult"] > span:first-child { color: #b5d3f9; }
+[data-cas-part="newTabResult"]:is(:hover,:focus-visible) { background-color: var(--cas-panel) !important; }
+[data-cas-part="layer"], [data-cas-part="footerFade"], [data-cas-part="footerPassive"] { background-color: transparent !important; }
+/* Keep native scroll occlusion over the text, never paint dark bars on the picture.
+   Only the two pseudo-elements get the surface token, not the nested controls. */
+[data-cas-part="headerFade"] {
+  --color-surface: var(--cas-surface);
+  color: var(--cas-surface) !important;
+}
+[data-cas-part="footerFade"]::before {
+  /* Paint behind the composer, including its rounded corners. The only
+     transition above the rim occupies the final 8px of the transcript. */
+  top: calc(var(--cas-work-rim, 0px) - 8px) !important;
+  background-image: linear-gradient(transparent, var(--cas-surface) 8px) !important;
+}
+[data-cas-part="footerPassive"]::before,
+[data-cas-part="footerPassive"]::after,
+[data-cas-part="footerFade"]::after { --color-surface: var(--cas-surface); }
+[data-cas-part="headerFade"],
+[data-cas-part="footerPassive"]::before,
+[data-cas-part="footerPassive"]::after,
+[data-cas-part="footerFade"]::before,
+[data-cas-part="footerFade"]::after { mask-image: var(--cas-scroll-mask, none); }
+[data-cas-part="composer"] {
+  --color-text-tertiary: var(--cas-muted);
+  --composer-editor-placeholder-opacity: .9;
+  background-color: var(--cas-panel) !important;
+  color: var(--cas-ink);
+}
+[data-cas-part="reader"] { background-color: transparent !important; }
+/* Dot sets accent tokens inline at both levels of the transcript. Keep the
+   native bubble shapes and target only the actual text bubble paint. */
+[data-cas-part="dotRoot"] {
+  --color-background-primary: var(--cas-surface) !important;
+  --color-surface: var(--cas-surface);
+  --color-text-primary: var(--cas-ink);
+  --color-text-secondary: var(--cas-muted);
+  background-color: transparent !important;
+  color: var(--cas-ink);
+}
+[data-cas-part="dotOutgoing"], [data-cas-part="dotIncoming"] {
+  --color-text-primary: var(--cas-ink);
+  --color-text-secondary: var(--cas-muted);
+  --color-text-prose: var(--cas-ink);
+  --markdown-link-color: color-mix(in srgb, var(--cas-accent) 52%, var(--cas-ink));
+  color: var(--cas-ink) !important;
+  background-color: var(--cas-panel) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cas-muted) 8%, transparent);
+}
+[data-cas-part="dotOutgoing"] {
+  background-color: color-mix(in srgb, var(--cas-panel) 72%, var(--cas-accent)) !important;
+  background-image: linear-gradient(120deg, color-mix(in srgb, var(--cas-panel) 84%, var(--cas-accent)), transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cas-accent) 28%, transparent);
+}
+[data-cas-part="dotBadge"] {
+  background-color: var(--cas-panel) !important;
+  box-shadow: inset 0 0 0 1px #ffffff18, 0 3px 12px #0002;
+}
+/* The avatar is pinned above the transcript. Fade the moving text within
+   its native top inset without clipping the scrollbar or the side artwork. */
+[data-cas-part="dotViewport"]::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: var(--messaging-header-inset, 0px);
+  background: linear-gradient(var(--cas-surface) 68%, transparent);
+  mask-image: var(--cas-scroll-mask, none);
+}
+[data-cas-part="dotWrap"] {
+  --color-background-primary: var(--cas-surface);
+  border-bottom-color: transparent !important;
+  background: linear-gradient(90deg, var(--cas-surface) var(--cas-column-end, 100%),
+    transparent calc(var(--cas-column-end, 100%) + 20px)) no-repeat bottom left /
+    100% var(--thread-composer-bottom-inset, 16px) border-box;
+}
+[data-cas-part="dotBackdrop"] {
+  background-image: linear-gradient(to top, var(--cas-surface) calc(100% - 32px), transparent) !important;
+  mask-image: var(--cas-scroll-mask, none);
+}
+/* The native surface owns the animated radius. Its rectangular content
+   wrapper must stay transparent, including while composing multiple lines. */
+[data-cas-part="dotSurface"] {
+  --color-text-primary: var(--cas-ink);
+  --color-text-tertiary: var(--cas-muted);
+  --composer-editor-placeholder-opacity: .92;
+  background: var(--cas-panel) !important;
+  color: var(--cas-ink);
+  box-shadow: inset 0 0 0 1px #bdc9db30, 0 4px 18px #080e1938 !important;
+}
+[data-cas-part="dotSurface"]:focus-within {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cas-accent) 68%, transparent),
+    0 3px 18px #080e1940 !important;
+}
+[data-cas-part="dotBody"] { background: transparent !important; color: var(--cas-ink); }
+[data-cas-part="dotSend"] {
+  --color-background-composer-primary: var(--cas-accent);
+  --color-text-composer-primary: var(--cas-surface);
+  background-color: var(--cas-accent) !important;
+  color: var(--cas-surface) !important;
+}
+[data-cas-part="dotSend"]:enabled:not([aria-disabled="true"]):hover {
+  background-color: color-mix(in srgb, var(--cas-accent) 80%, var(--cas-ink)) !important;
+}
+/* Keep sticky headings and their top overscan on one continuous ground.
+   Only the empty lower end of a dock can carry the coastal illustration. */
+[data-cas-part="summaryDock"], [data-cas-part="summaryScenic"],
+[data-cas-part="summary"], [data-cas-part="dotPanel"] {
+  --app-shell-panel-background: var(--cas-sidebar);
+  --color-surface: var(--cas-sidebar);
+  --color-background-surface: var(--cas-sidebar);
+  --color-background-primary: var(--cas-sidebar);
+  --color-text-primary: var(--cas-ink);
+  --color-text-secondary: var(--cas-muted);
+  --color-text-tertiary: var(--cas-muted);
+  color: var(--cas-ink);
+  background: var(--cas-sidebar) !important;
+}
+[data-cas-part="summaryScenic"] {
+  background:
+    linear-gradient(var(--cas-sidebar) 0%, transparent 48%, var(--cas-sidebar) 100%) center bottom / 100% 185px no-repeat,
+    var(--cas-coast, none) center bottom 14px / min(92%, 300px) auto no-repeat,
+    radial-gradient(ellipse 75% 145px at 50% calc(100% - 46px), color-mix(in srgb, var(--cas-accent) 12%, transparent), transparent),
+    var(--cas-sidebar) !important;
+}
+[data-cas-part="summaryHeading"], [data-cas-part="summaryHeading"]::before {
+  background-color: var(--cas-sidebar) !important;
+  color: var(--cas-muted) !important;
+}
+[data-cas-part="summaryHeading"] {
+  background-image: linear-gradient(var(--cas-accent), var(--cas-accent)) !important;
+  background-position: 10px center !important;
+  background-repeat: no-repeat !important;
+  background-size: 2px 11px !important;
+}
+[data-cas-part="summaryLeading"] {
+  color: color-mix(in srgb, var(--cas-muted) 50%, var(--cas-accent));
+}
+[data-cas-part="summaryRow"] { color: var(--cas-ink); }
+[data-cas-part="summaryRow"]:hover {
+  background-color: color-mix(in srgb, var(--cas-muted) 9%, transparent) !important;
+}
+[data-cas-part="summaryRow"][aria-current]:not([aria-current="false"]) {
+  background-color: color-mix(in srgb, var(--cas-accent) 17%, transparent) !important;
+}
+[data-cas-part="reader"] ::selection,
+[data-cas-part="dotBody"] ::selection,
+[data-cas-part="composer"] ::selection { color: var(--cas-ink); background-color: var(--cas-selection); }
+[data-cas-art], [data-cas-art] *, [data-cas-ornament] {
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none;
+}
+[data-cas-art] {
+  position: fixed;
+  z-index: -1;
+  overflow: hidden;
+  contain: layout paint;
+  background: var(--cas-surface);
+}
+[data-cas-art] > img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: block;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cas-focus);
+}
+[data-cas-art]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--cas-surface) 0%, transparent 14%),
+    linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--cas-surface) 56%, transparent) 42%, transparent 72%);
+}
+[data-cas-art="home"] > img { max-width: 167vh; mask-image: linear-gradient(90deg, transparent, black 15%); }
+[data-cas-art="home"][data-cropped] > img {
+  left: 0;
+  right: auto;
+  width: 86rem;
+  max-width: none;
+  opacity: .46;
+  object-position: left center;
+  mask-image: linear-gradient(90deg, black 40%, transparent 70%);
+}
+[data-cas-art="thread"] > img, [data-cas-art="dot"] > img {
+  width: auto;
+  max-width: 100%;
+  height: var(--cas-art-height);
+  opacity: var(--cas-task-opacity);
+  object-position: 80% center;
+  mask-image: linear-gradient(transparent, black 14%);
+}
+[data-cas-art="thread"]::after, [data-cas-art="dot"]::after {
+  background: linear-gradient(90deg, var(--cas-surface) var(--cas-edge), transparent calc(var(--cas-edge) + var(--cas-fade)));
+}
+[data-cas-art="thread"][data-cropped] > img, [data-cas-art="dot"][data-cropped] > img { display: none; }
+[data-cas-ornament] {
+  position: fixed;
+  display: block;
+  z-index: 2;
+  object-fit: contain;
+  max-width: none;
+  overflow: hidden;
+}
+[data-cas-ornament="desk"] { transform: perspective(600px) rotateX(35deg) rotate(-7deg); opacity: .84; }
+[data-cas-ornament="sidebar"] { opacity: .8; }
+[data-cas-ornament="perch"] { object-fit: fill; z-index: 1; }
+/* A small outline keeps the stickers legible over moving text. */
+[data-cas-ornament="composer"], [data-cas-ornament="bookmark"] {
+  filter: drop-shadow(0 0 1px var(--cas-surface)) drop-shadow(0 -1px 2px var(--cas-surface));
+}
+[data-cas-ornament][hidden] { display: none !important; }
+@media (forced-colors:active) {
+  [data-cas-art], [data-cas-ornament] { display: none !important; }
+}

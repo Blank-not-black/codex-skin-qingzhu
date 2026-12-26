@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" stroke-linejoin="round" stroke-linecap="round">
+ <title>晚自习的台灯、书和热茶</title>
+ <defs>
+  <linearGradient id="light" x2=".15" y2="1">
+   <stop stop-color="#ffda95" stop-opacity=".35"/><stop offset="1" stop-color="#ffca83" stop-opacity=".03"/>
+  </linearGradient>
+  <linearGradient id="pages" x2="0" y2="1">
+   <stop stop-color="#fff0cf"/><stop offset="1" stop-color="#daa68b"/>
+  </linearGradient>
+  <linearGradient id="enamel" x2="1" y2="1">
+   <stop stop-color="#b6d5d2"/><stop offset=".68" stop-color="#659bb1"/><stop offset="1" stop-color="#477190"/>
+  </linearGradient>
+ </defs>
+ <path d="m176 38 36 9 11 50H88Z" fill="url(#light)"/>
+ <g fill="#ffdfac">
+  <path d="M43 30q1 7 6 8-5 1-6 8-1-7-6-8 5-1 6-8m103 10q1 5 4 6-3 1-4 6-1-5-4-6 3-1 4-6m130 7q.5 5 4 6-3.5 1-4 6-.5-5-4-6 3.5-1 4-6"/>
+  <circle cx="85" cy="22" r="1.6"/><circle cx="124" cy="33" r="1"/><circle cx="251" cy="29" r="1.3"/><circle cx="17" cy="68" r="1"/>
+ </g>
+ <g fill="none" stroke="#1a2337" stroke-width="8">
+  <path d="m239 91 19-43-41-30"/><path d="m230 90 19-40-36-26"/>
+ </g>
+ <path d="m239 91 19-43-41-30m13 72 19-40-36-26" fill="none" stroke="#7397af" stroke-width="3.6"/>
+ <path d="m240 88 17-39-38-29" fill="none" stroke="#d0d8da" stroke-width="1"/>
+ <circle cx="254" cy="49" r="6.3" fill="#42607e" stroke="#17263c" stroke-width="2"/>
+ <circle cx="254" cy="49" r="2.7" fill="#edbd80"/>
+ <path d="M211 98v-3q0-6 20-6t22 6v3Z" fill="url(#enamel)" stroke="#202b42" stroke-width="1.6"/>
+ <path d="M213 96h38v2h-38" fill="#41607d"/>
+ <g transform="rotate(19 196 38)" stroke="#1f2c44" stroke-width="1.5">
+  <rect x="187" y="9" width="21" height="16" rx="5" fill="#547c91"/>
+  <path d="M173 43q1-22 23-24t23 24Z" fill="url(#enamel)"/>
+  <path d="M179 35q4-9 15-11" fill="none" stroke="#e6efe6" stroke-width="2.5"/>
+  <rect x="170" y="41" width="52" height="5" rx="2.5" fill="#508198"/>
+  <path d="M187 46q8 15 18 0" fill="#ffdd98" stroke="none"/>
+  <path d="M174 46h43" stroke="#ffedae" stroke-width="2"/>
+ </g>
+ <g stroke="#172039" stroke-width="1.4">
+  <path d="M39 99q-6 0-6-7t6-7h63v14Z" fill="#728db2"/>
+  <path d="M43 88h58v8H43q-4-4 0-8Z" fill="#e7cea8" stroke="none"/>
+  <rect x="45" y="72" width="67" height="13" rx="3" fill="#a95570"/>
+  <path d="M50 75v7m5-7v7m45-7v7" fill="none" stroke="#efbd93"/>
+  <path d="M32 72V60h66q6 0 6 6t-6 6Z" fill="#61918d"/>
+  <path d="M33 63h60q3 3 0 6H33Z" fill="#e1c199" stroke="none"/>
+  <path d="M48 63h6v13l-3-3-3 3Z" fill="#e5a0a6" stroke="none"/>
+  <path d="M128 96h-19l-1-20h21Z" fill="#d78a91"/>
+  <path d="M127 79c9-3 10 10 1 10" fill="none" stroke="#d78a91" stroke-width="3"/>
+  <ellipse cx="118.5" cy="76.5" rx="10" ry="2.5" fill="#664149" stroke="#f1b3a8"/>
+  <path d="M116 70c-8-10 8-10-1-20m7 19c-4-5 4-8 1-12" stroke="#fcd4b7" opacity=".7" fill="none"/>
+  <path d="M121 98l9-10 35 4 36-4 9 10Z" fill="#9e536a"/>
+  <path d="M128 93q20-3 37 5 19-9 39-5l-8-14q-17-2-31 8-12-9-28-8Z" fill="url(#pages)"/>
+  <path d="M165 87v10m-29-10q13 0 22 4m17-1q9-5 21-4" fill="none" stroke="#bc8e74" stroke-width="1"/>
+  <path d="m182 84 4-1 4 15-3-2-2 2Z" stroke="none" fill="#be5977"/>
+ </g>
+ <path stroke="#836373" d="M20 99h253"/>
+</svg>

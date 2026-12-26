@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 16" preserveAspectRatio="none">
+  <title>图书馆的胡桃木猫架</title>
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#efc3a0"/>
+      <stop offset=".35" stop-color="#c58f77"/>
+      <stop offset="1" stop-color="#895564"/>
+    </linearGradient>
+  </defs>
+  <path fill="#382b38" d="M2 2h110v5H3Q0 7 0 4Z"/>
+  <path fill="#647491" d="M88 6h24v10h-6Q95 13 88 6Z"/>
+  <path fill="#202f47" d="M94 7h12v6Z"/>
+  <path fill="#a2b1c9" d="M91 6h21v1H93l13 7h-3Z"/>
+  <circle fill="#f6c994" cx="109" cy="11.5" r="1.25"/>
+  <path fill="url(#wood)" d="M2.5 0H112v5H2.5a2.5 2.5 0 0 1 0-5Z"/>
+  <path fill="#ffe0b5" d="M2.5 0H112v1H1Q1.5 0 2.5 0Z"/>
+  <path fill="#704552" d="M5 3h24l-12 1H5zm34 0h28l-9 .8H39zm39 0h24v1H88Z"/>
+  <path fill="#492e3d" opacity=".56" d="M8 0h67Q69 2.4 42 2.4T8 0Z"/>
+</svg>

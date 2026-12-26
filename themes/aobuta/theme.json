@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "aobuta",
+  "title": "青猪 · 放学以后",
+  "scene": {
+    "id": "library",
+    "label": "图书馆",
+    "image": "library.png",
+    "focus": [0.55, 0.74],
+    "threadOpacity": 0.44,
+    "minMargin": 176
+  },
+  "ornaments": {
+    "picker": "pin.svg",
+    "sidebar": "enoden.svg",
+    "newChat": "kaede.svg",
+    "hero": "reader.svg",
+    "composer": "nasuno.svg",
+    "perch": "perch.svg",
+    "peek": "peek.svg",
+    "readingDesk": "reading-desk.svg",
+    "desk": "ticket.svg",
+    "bookmark": "bookmark.svg",
+    "send": "ears.svg",
+    "iconCompose": "icon-compose.svg",
+    "iconDot": "icon-dot.svg",
+    "iconSearch": "icon-search.svg",
+    "iconFilter": "icon-filter.svg",
+    "iconFolder": "icon-folder.svg",
+    "iconFolderOpen": "icon-folder-open.svg",
+    "iconBranch": "icon-branch.svg",
+    "iconSummary": "icon-summary.svg",
+    "iconLibrary": "icon-library.svg",
+    "iconReview": "icon-review.svg",
+    "iconPlugins": "icon-plugins.svg",
+    "iconFinance": "icon-finance.svg",
+    "iconMore": "icon-more.svg",
+    "iconSites": "icon-sites.svg",
+    "iconSchedule": "icon-schedule.svg",
+    "iconCanva": "icon-canva.svg",
+    "iconCustomize": "icon-customize.svg"
+  },
+  "palette": {
+    "surface": "#101a2b",
+    "sidebar": "#101928",
+    "panel": "#1b273a",
+    "ink": "#faf5eb",
+    "muted": "#bdc9db",
+    "accent": "#d8879e",
+    "selection": "#843955"
+  }
+}
